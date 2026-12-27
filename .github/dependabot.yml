@@ -1,0 +1,49 @@
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns:
+          - '*'
+  - package-ecosystem: docker-compose
+    directories:
+      - /
+      - /app/platform/fabric/e2e-test
+      - /app/platform/fabric/e2e-test/specs/templates-v1/docker
+      - /app/platform/fabric/e2e-test/specs/templates-v2/docker
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns:
+          - '*'
+  - package-ecosystem: gomod
+    directory: /app/platform/fabric/e2e-test/specs
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns:
+          - '*'
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /client
+      - /client/e2e-test
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns:
+          - '*'
+  - package-ecosystem: pip
+    directory: /docs
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns:
+          - '*'
